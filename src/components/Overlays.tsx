@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { say, setUI, useUI, type Message } from '../data/ui'
 import { useData } from '../data/useData'
+import { BackupDialog } from './BackupDialog'
 import { Button } from './Button'
 import { Toast, ToastArea } from './Messages'
 import { TaskDialog } from './TaskDialog'
@@ -54,6 +55,7 @@ export function Overlays() {
   return (
     <>
       {dialog?.kind === 'add' && <TaskDialog onClose={close} />}
+      {dialog?.kind === 'backup' && <BackupDialog onClose={close} />}
       {dialog?.kind === 'edit' && task && <TaskDialog key={task.id} task={task} onClose={close} />}
       {dialog?.kind === 'time' && task && <TimeDialog key={task.id} task={task} onClose={close} />}
       <ToastArea>{message && <CurrentMessage key={message.key} message={message} />}</ToastArea>

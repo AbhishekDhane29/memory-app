@@ -17,7 +17,7 @@ export function Dialog({ title, onClose, children, actions }: Props) {
     const dialog = ref.current!
     dialog.showModal()
     // The browser would pick the Close button.
-    dialog.querySelector<HTMLElement>('input, textarea')?.focus()
+    dialog.querySelector<HTMLElement>('input:not([hidden]), textarea')?.focus()
     return () => dialog.close()
   }, [])
   return (

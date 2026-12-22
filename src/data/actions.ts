@@ -1,6 +1,7 @@
 import { href } from '../lib/route'
 import { formatTime } from '../lib/time'
-import { whenName } from '../lib/days'
+import { toDay, whenName } from '../lib/days'
+import { makeBackup, restoreChanges, setBackupTimes, type Backup } from './backup'
 import { store, type Change } from './store'
 import type { Day, Task } from './types'
 import { say, setUI, titleId, type Message } from './ui'
@@ -68,3 +69,20 @@ export const moveTasks = (tasks: Task[], day: Day, today: Day) =>
 
 export const letGo = (task: Task) => act([put({ ...task, droppedAt: Date.now() })], { text: 'Let go of ', about: task.title })
 export const deleteTask = (task: Task) => act([{ store: 'tasks', remove: task.id }], { text: 'Deleted ', about: task.title })
+
+export function saveBackup() {
+  const now = Date.now()
+  const url = URL.createObjectURL(new Blob([makeBackup(store.get(), now)], { type: 'application/json' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `notebook-backup-${toDay(new Date(now))}.json`
+  link.click()
+  // Some browsers start the download a moment later.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000)
+  setBackupTimes({ savedAt: now })
+  say({ text: 'Backup saved to your downloads' })
+  keepFocus()
+}
+
+export const restore = (backup: Backup, day: string) =>
+  act(restoreChanges(store.get(), backup.data), { text: 'Now using your backup from ', about: day })

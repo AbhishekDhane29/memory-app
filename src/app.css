@@ -8,3 +8,4 @@
 .app-section>.ds-heading{padding-inline:var(--space-8)}
 .app-add-line{row-gap:0;padding-inline:var(--space-8)}
 .app-add-line>.ds-meta{flex:1 1 280px}
+.app-dialog-text{display:flex;flex-direction:column;gap:var(--space-8);padding-inline:var(--space-8)}

@@ -40,7 +40,7 @@ export function Sidebar({ route }: { route: Route }) {
         ))}
         <li className="ds-only-narrow">
           <button type="button" className="ds-nav-item" aria-expanded={more} aria-controls="areas" onClick={() => setMore(!more)}>
-            <Icon name="chevron_right" className="ds-icon ds-chevron" />Areas
+            <Icon name="chevron_right" className="ds-icon ds-chevron" />Areas and backup
           </button>
         </li>
       </ul>
@@ -76,6 +76,9 @@ export function Sidebar({ route }: { route: Route }) {
             )
           })}
         </ul>
+        <button type="button" className="ds-nav-item" onClick={() => setUI({ dialog: { kind: 'backup' } })}>
+          <Icon name="download" />Backup
+        </button>
       </div>
     </nav>
   )

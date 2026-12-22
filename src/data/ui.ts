@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-export type DialogState = { kind: 'add' } | { kind: 'edit'; id: string } | { kind: 'time'; id: string }
+export type DialogState = { kind: 'add' } | { kind: 'backup' } | { kind: 'edit'; id: string } | { kind: 'time'; id: string }
 export type Message = { key: number; text: string; about?: string; after?: string; undo?: () => Promise<unknown>; show?: string }
 
 /** Things on screen that aren't saved. */

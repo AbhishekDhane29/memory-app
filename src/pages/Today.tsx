@@ -1,4 +1,5 @@
 import { AddField } from '../components/AddField'
+import { BackupNudge } from '../components/BackupNudge'
 import { CatchUp } from '../components/CatchUp'
 import { TaskItem } from '../components/TaskItem'
 import type { Task } from '../data/types'
@@ -19,7 +20,9 @@ function Section({ title, tasks }: { title: string; tasks: Task[] }) {
 
 export function Today() {
   const { today } = useNow()
-  const g = groups(useData().tasks, today)
+  const { tasks } = useData()
+  const g = groups(tasks, today)
+  const left = g.earlier.filter(isOpen)
   const timed = g.today.filter((t) => t.time)
   const date = toDate(today).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })
   return (
@@ -29,7 +32,7 @@ export function Today() {
         <h1 className="ds-page-title" tabIndex={-1}>Today</h1>
       </header>
       <AddField placeholder="Dentist at 3" hint="Goes on Today unless you mention another day." when={today} />
-      <CatchUp tasks={g.earlier.filter(isOpen)} />
+      {left.length ? <CatchUp tasks={left} /> : <BackupNudge tasks={tasks} />}
       <Section title="At a set time" tasks={timed} />
       <Section title={timed.length ? 'Any time' : 'To do'} tasks={g.today.filter((t) => !t.time)} />
       {!g.today.length && <div className="ds-tray"><p className="ds-text app-empty">Nothing due today.</p></div>}
