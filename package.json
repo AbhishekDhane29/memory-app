@@ -1,0 +1,33 @@
+{
+  "name": "productivity",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "tokens": "python3 ds0-1/scripts/build_tokens.py",
+    "dev": "npm run tokens && vite",
+    "build": "npm run tokens && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check:tokens": "python3 ds0-1/scripts/build_tokens.py --check",
+    "check:ui": "node ds0-1/scripts/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "fake-indexeddb": "^6.2.9",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

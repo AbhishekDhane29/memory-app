@@ -1,0 +1,10 @@
+/* Layout glue only. Looks belong in ds0-1. */
+.app-grow{flex:1;display:flex}
+.app-rows{display:flex;flex-direction:column;gap:var(--tray-gap);margin:0;padding:0;list-style:none}
+.app-empty{padding:var(--space-8);color:var(--text-muted)}
+.app-toast-area{position:fixed;inset:auto var(--space-16) var(--space-24);display:grid;justify-items:center;pointer-events:none}
+.app-toast-area>*{pointer-events:auto}
+.app-section{display:flex;flex-direction:column;gap:var(--space-8)}
+.app-section>.ds-heading{padding-inline:var(--space-8)}
+.app-add-line{row-gap:0;padding-inline:var(--space-8)}
+.app-add-line>.ds-meta{flex:1 1 280px}
